@@ -57,8 +57,8 @@ logic depends only on the Python standard library, so no extra packages are need
 ## Install from GitHub
 
 ```bash
-git clone https://github.com/C207Y/pdf_forensic_suite.git
-cd pdf-forensic-suite
+git clone https://github/C207Y/PDF_Forensic_Suite.git
+cd PDF_Forensic_Suite.git
 python -m venv .venv
 # Windows:
 .venv\Scripts\activate
