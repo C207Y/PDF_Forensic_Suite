@@ -1,0 +1,8 @@
+# PDF Forensic Suite - runtime dependencies
+# The analysis engines (PDFiD, pdf-parser) and all rule/IOC/report code use
+# only the Python standard library, so Flask is the only package to install.
+Flask>=3.0.0,<4.0.0
+
+# Optional, only needed if you want a production WSGI server instead of
+# `python app.py` (see README). Uncomment to install:
+# waitress>=3.0.0
