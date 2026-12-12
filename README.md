@@ -1,11 +1,11 @@
 # PDF Forensic Suite — منصة التحليل الجنائي لملفات PDF
 
-**Developer:** C207Y · **Version:** 2.0
+'Developer:' C207Y · 'Version:' 2.0
 
 A fully local, browser-based digital-forensic workbench for PDF files. It combines the two bundled
-Didier Stevens engines — **PDFiD** and **pdf-parser** — with an independent rule engine, JavaScript
+Didier Stevens engines — 'PDFiD' and 'pdf-parser' — with an independent rule engine, JavaScript
 de-obfuscation, IOC extraction and embedded-file carving, then renders a publication-ready forensic
-report in **Arabic, English or bilingual**, exportable as **PDF, HTML, CSV or JSON**.
+report in 'Arabic, English or bilingual', exportable as 'PDF, HTML, CSV or JSON'.
 
 The uploaded file never leaves the machine: analysis runs entirely in the local Flask process.
 
@@ -17,33 +17,33 @@ The uploaded file never leaves the machine: analysis runs entirely in the local 
 
 ## Highlights
 
-- **Dynamic per-file analysis** — every upload is parsed fresh; nothing is cached between files.
-- **Unified engine** — `pdfid.py` (keyword/entropy scan) + `pdf-parser.py` (full object walk,
+- 'Dynamic per-file analysis' — every upload is parsed fresh; nothing is cached between files.
+- 'Unified engine' — `pdfid.py` (keyword/entropy scan) + `pdf-parser.py` (full object walk,
   `/ObjStm` expansion, stream decoding, filters) imported as libraries and run on the raw bytes.
-- **Digital-forensic identity** — MD5, SHA-1, SHA-256, SHA-512, CRC32, entropy, magic/type
+- 'Digital-forensic identity' — MD5, SHA-1, SHA-256, SHA-512, CRC32, entropy, magic/type
   detection, header offset, first/last bytes, acquisition timestamp and an integrity re-hash after
   analysis (chain of custody).
-- **Evidence-based file-type identification** — standard / encrypted / signed / linearized /
-  portfolio / XFA / AcroForm / scanned / PDF-A, with a **confidence score** and explicit reasons.
+- 'Evidence-based file-type identification' — standard / encrypted / signed / linearized /
+  portfolio / XFA / AcroForm / scanned / PDF-A, with a 'confidence score' and explicit reasons.
   Non-PDF content carrying a `.pdf` extension is flagged.
-- **Risk findings** — weighted, severity-rated rules (open actions, JS exploit APIs, obfuscation,
+- 'Risk findings' — weighted, severity-rated rules (open actions, JS exploit APIs, obfuscation,
   embedded executables, malformed structure, `/Launch`, `/AA`, …), each with evidence and the
   affected object numbers.
-- **JavaScript evidence** — extraction from literals and decoded streams, de-obfuscation, detected
+- 'JavaScript evidence' — extraction from literals and decoded streams, de-obfuscation, detected
   encodings and known exploit APIs (with CVE references where applicable).
-- **Embedded files** — carved, identified by real magic bytes, hashed and individually downloadable.
-- **IOCs** — URLs, domains, IP addresses, e-mail, registry keys, Windows paths and Base64 blobs.
-- **Timeline + object map + chain of custody** — a defensible, timestamped forensic record.
-- **UI in Arabic / English** — full RTL/LTR switch, persisted per browser.
-- **Dark / light theme** — persisted per browser, one-click toggle.
-- **About dialog** — tool identity, developer, engine versions, capabilities, standards alignment.
-- **Real interactions** — drag & drop, `Ctrl+O` to open, `/` to search findings, severity filters,
+- 'Embedded files' — carved, identified by real magic bytes, hashed and individually downloadable.
+- 'IOCs' — URLs, domains, IP addresses, e-mail, registry keys, Windows paths and Base64 blobs.
+- 'Timeline + object map + chain of custody' — a defensible, timestamped forensic record.
+- 'UI in Arabic / English' — full RTL/LTR switch, persisted per browser.
+- 'Dark / light theme' — persisted per browser, one-click toggle.
+- 'About dialog' — tool identity, developer, engine versions, capabilities, standards alignment.
+- 'Real interactions' — drag & drop, `Ctrl+O` to open, `/` to search findings, severity filters,
   one-click digest copy, live progress steps.
 
 ## Requirements
 
 - Python 3.10+ (tested on 3.13)
-- Flask 3.x — **the only pip package required**
+- Flask 3.x — 'the only pip package required'
 - A Chromium-based browser (Microsoft Edge or Google Chrome) for direct PDF rendering.
   The UI can also use the browser's own print dialog if no Chromium binary is found.
 
@@ -57,7 +57,7 @@ logic depends only on the Python standard library, so no extra packages are need
 ## Install from GitHub
 
 ```bash
-git clone https://github.com/<your-account>/pdf-forensic-suite.git
+git clone https://github.com/C207Y/pdf_forensic_suite.git
 cd pdf-forensic-suite
 python -m venv .venv
 # Windows:
@@ -96,21 +96,21 @@ PDF export still needs a local Chromium/Edge installation.
 
 ## Using it
 
-1. (Optional) enter a **case ID** and **analyst name**.
-2. Drop one or more PDFs, or click **اختيار ملفات PDF / Choose PDF files**. Use the
-   **سليم / Clean** and **مشبوه / Suspicious** demo buttons to analyse the included samples instantly.
-3. Read the **Summary** tab first — verdict, score, confidence, file type, key evidence and
-   recommended actions — then drill into **Findings**, **File type**, **Objects**, **JavaScript**,
-   **Embedded**, **IOCs** and **Forensics**.
-4. Choose the **report language** (`عربي / English / ثنائي`) in the report toolbar. The choice is
+1. (Optional) enter a 'case ID' and 'analyst name'.
+2. Drop one or more PDFs, or click 'اختيار ملفات PDF / Choose PDF files'. Use the
+   'سليم / Clean' and 'مشبوه / Suspicious' demo buttons to analyse the included samples instantly.
+3. Read the 'Summary' tab first — verdict, score, confidence, file type, key evidence and
+   recommended actions — then drill into 'Findings', 'File type', 'Objects', 'JavaScript',
+   'Embedded', 'IOCs' and 'Forensics'.
+4. Choose the 'report language' (`عربي / English / ثنائي`) in the report toolbar. The choice is
    saved and applies to every export. Arabic output keeps the English technical evidence (rule
    titles, object references, decoded code, offsets, hashes) as a signed reference.
 5. Export:
-   - **تقرير PDF كامل / Full PDF** — a real multi-page A4 PDF, no browser header/footer.
-   - **تقرير PDF مختصر / Brief PDF** — one decision-ready page.
-   - **HTML / HTML مختصر** — standalone, self-contained files.
-   - **CSV / JSON** — tabular and machine-readable exports.
-   - **طباعة / Print** — opens the print view (fallback for Save as PDF).
+   - 'تقرير PDF كامل / Full PDF' — a real multi-page A4 PDF, no browser header/footer.
+   - 'تقرير PDF مختصر / Brief PDF' — one decision-ready page.
+   - 'HTML / HTML مختصر' — standalone, self-contained files.
+   - 'CSV / JSON' — tabular and machine-readable exports.
+   - 'طباعة / Print' — opens the print view (fallback for Save as PDF).
 
 ## Report structure
 
@@ -164,15 +164,15 @@ THIRD_PARTY_NOTICES.md  Attribution for the bundled engines
 
 The repository is ready to publish. Before the first push:
 
-1. Create the repository and push the folder **without** `workspace/artifacts` or
+1. Create the repository and push the folder 'without' `workspace/artifacts` or
    `__pycache__` (already excluded by `.gitignore`).
 2. Keep `samples/` — they are synthetic and harmless, and they make the demo work.
 3. Review `LICENSE` and `THIRD_PARTY_NOTICES.md`; the bundled PDFiD / pdf-parser
    files are public domain.
 4. Add repository topics such as `pdf`, `malware-analysis`, `digital-forensics`,
    `dfir`, `pdf-parser`, `pdfid`.
-5. Do not claim formal certification. The report states NIST/ISO **methodological
-   alignment**, which is accurate and defensible.
+5. Do not claim formal certification. The report states NIST/ISO 'methodological
+   alignment', which is accurate and defensible.
 
 ## Notes
 
@@ -187,6 +187,6 @@ The repository is ready to publish. Before the first push:
 
 ## Credits
 
-PDFiD and pdf-parser are open-source tools by **Didier Stevens**, bundled and used as analysis
+PDFiD and pdf-parser are open-source tools by 'Didier Stevens', bundled and used as analysis
 libraries. The rule engine, de-obfuscation, IOC extraction, file-type profiling and reporting layer
-are original work by **C207Y**.
+are original work by "C207Y"".
